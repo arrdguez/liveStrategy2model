@@ -1,0 +1,15 @@
+{
+  "observation_id": "OBS-001",
+  "source_media_id": null,
+  "language": "es",
+  "transcription_tool": null,
+  "segments": [
+    {
+      "start": "00:00:00",
+      "end": "00:00:00",
+      "speaker": "author",
+      "text": "",
+      "linked_artifact_ids": []
+    }
+  ]
+}

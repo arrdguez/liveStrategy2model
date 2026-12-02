@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/strategy-lab/observation.schema.json",
+  "title": "Strategy Lab observation",
+  "type": "object",
+  "required": ["observation_id", "observed_at", "timeframes", "transcript", "artifacts", "indicator_data"],
+  "properties": {
+    "observation_id": { "type": "string", "pattern": "^OBS-[A-Z0-9-]+$" },
+    "observed_at": {
+      "anyOf": [
+        { "type": "string", "format": "date-time" },
+        { "const": "" }
+      ]
+    },
+    "timezone": { "type": ["string", "null"] },
+    "timeframes": { "type": "array", "items": { "type": "string" } },
+    "transcript": {
+      "type": "object",
+      "required": ["path", "language", "source", "tool"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "language": { "type": "string" },
+        "source": { "type": ["string", "null"] },
+        "tool": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["artifact_id", "kind", "reference"],
+        "properties": {
+          "artifact_id": { "type": "string", "minLength": 1 },
+          "kind": { "enum": ["video", "audio", "image", "document", "other"] },
+          "reference": { "type": "string", "minLength": 1 },
+          "timestamp": { "type": ["string", "null"] },
+          "timeframe": { "type": ["string", "null"] },
+          "description": { "type": ["string", "null"] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "indicator_data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["reference", "source", "timeframe", "period"],
+        "properties": {
+          "reference": { "type": "string", "minLength": 1 },
+          "source": { "type": "string", "minLength": 1 },
+          "timeframe": { "type": "string" },
+          "period": { "type": "string" },
+          "timezone": { "type": ["string", "null"] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "decision": {
+      "type": ["object", "null"],
+      "properties": {
+        "statement": { "type": ["string", "null"] },
+        "author_quote_refs": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "strategy_version_known_to_author": { "type": ["string", "null"] },
+    "notes": { "type": "string" }
+  },
+  "additionalProperties": false
+}

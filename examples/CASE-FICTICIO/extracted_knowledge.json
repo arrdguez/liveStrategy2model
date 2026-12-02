@@ -1,0 +1,34 @@
+{
+  "case_id": "CASE-FICTICIO",
+  "strategy_version_compared": null,
+  "extraction_status": "draft",
+  "items": [
+    {
+      "item_id": "KNOW-FICTICIO-001",
+      "category": "new_knowledge",
+      "statement": "En esta narración ficticia, la persona describe que su lectura de Diario no basta por sí sola para decidir y que también observa 4H y 1H.",
+      "epistemic_status": "observed_decision",
+      "strategy_reference": null,
+      "evidence": [
+        {
+          "observation_id": "OBS-001",
+          "source": "transcript.json",
+          "start": "00:00:12",
+          "end": "00:00:25",
+          "quote": "Ejemplo ficticio: en Diario sigo observando la hipótesis; en 4H no veo lo que esperaba y en 1H no encuentro una configuración cómoda."
+        }
+      ],
+      "limitations": [
+        "Ejemplo sintético; no es evidencia de una estrategia ni de un mercado real.",
+        "No define condiciones, umbrales ni una regla operativa.",
+        "No permite generalizar a otros casos ni inferir eficacia."
+      ],
+      "approval": {
+        "status": "pending",
+        "approved_by": null,
+        "approved_at": null,
+        "proposal_id": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "case_id": "CASE-XXXX",
+  "title": "",
+  "status": "in_progress",
+  "created_at": "",
+  "author_id": "",
+  "strategy_version": null,
+  "market_context": {
+    "instrument": null,
+    "venue": null,
+    "timezone": null,
+    "period_start": null,
+    "period_end": null
+  },
+  "observations": [
+    {
+      "observation_id": "OBS-001",
+      "path": "observations/001/observation.json"
+    }
+  ],
+  "media_storage_note": "Los medios pesados se almacenan fuera de Git; registrar aquí rutas relativas o identificadores autorizados."
+}

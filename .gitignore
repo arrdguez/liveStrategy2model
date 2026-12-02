@@ -1,0 +1,16 @@
+# Multimedia pesado y datos locales: conservar fuera de Git.
+media/
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.flac
+*.parquet
+
+# Archivos locales y temporales
+.env
+.venv/
+__pycache__/
+.DS_Store
+Thumbs.db

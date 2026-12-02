@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/strategy-lab/extracted-knowledge.schema.json",
+  "title": "Strategy Lab extracted knowledge",
+  "type": "object",
+  "required": ["case_id", "strategy_version_compared", "extraction_status", "items"],
+  "properties": {
+    "case_id": { "type": "string", "pattern": "^CASE-[A-Z0-9-]+$" },
+    "strategy_version_compared": { "type": ["string", "null"] },
+    "extraction_status": { "enum": ["draft", "reviewed", "approved", "rejected"] },
+    "items": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/knowledgeItem" }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "evidenceRef": {
+      "type": "object",
+      "required": ["observation_id", "source", "start"],
+      "properties": {
+        "observation_id": { "type": "string", "pattern": "^OBS-[A-Z0-9-]+$" },
+        "source": { "type": "string", "minLength": 1 },
+        "start": { "type": ["string", "null"], "pattern": "^([0-9]{2}:)?[0-9]{2}:[0-9]{2}$" },
+        "end": { "type": ["string", "null"], "pattern": "^([0-9]{2}:)?[0-9]{2}:[0-9]{2}$" },
+        "quote": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "knowledgeItem": {
+      "type": "object",
+      "required": ["item_id", "category", "statement", "epistemic_status", "evidence", "limitations"],
+      "properties": {
+        "item_id": { "type": "string", "minLength": 1 },
+        "category": {
+          "enum": [
+            "confirmation",
+            "refinement",
+            "new_knowledge",
+            "exception",
+            "contradiction",
+            "quantitative_hypothesis"
+          ]
+        },
+        "statement": { "type": "string", "minLength": 1 },
+        "epistemic_status": {
+          "enum": ["author_quote", "observed_decision", "ai_inference", "untested_hypothesis"]
+        },
+        "strategy_reference": { "type": ["string", "null"] },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/evidenceRef" }
+        },
+        "limitations": { "type": "array", "items": { "type": "string" } },
+        "approval": {
+          "type": "object",
+          "required": ["status", "approved_by", "approved_at"],
+          "properties": {
+            "status": { "enum": ["pending", "approved", "rejected"] },
+            "approved_by": { "type": ["string", "null"] },
+            "approved_at": { "type": ["string", "null"], "format": "date-time" },
+            "proposal_id": { "type": ["string", "null"] }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/strategy-lab/transcript.schema.json",
+  "title": "Strategy Lab timestamped transcript",
+  "type": "object",
+  "required": ["observation_id", "source_media_id", "language", "transcription_tool", "segments"],
+  "properties": {
+    "observation_id": { "type": "string", "pattern": "^OBS-[A-Z0-9-]+$" },
+    "source_media_id": { "type": ["string", "null"] },
+    "language": { "type": "string", "minLength": 1 },
+    "transcription_tool": { "type": ["string", "null"] },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["start", "end", "speaker", "text", "linked_artifact_ids"],
+        "properties": {
+          "start": { "type": "string", "pattern": "^([0-9]{2}:)?[0-9]{2}:[0-9]{2}$" },
+          "end": { "type": "string", "pattern": "^([0-9]{2}:)?[0-9]{2}:[0-9]{2}$" },
+          "speaker": { "type": "string", "minLength": 1 },
+          "text": { "type": "string" },
+          "linked_artifact_ids": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

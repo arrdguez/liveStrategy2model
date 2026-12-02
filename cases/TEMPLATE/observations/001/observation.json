@@ -1,0 +1,20 @@
+{
+  "observation_id": "OBS-001",
+  "observed_at": "",
+  "timezone": null,
+  "timeframes": [],
+  "transcript": {
+    "path": "transcript.json",
+    "language": "es",
+    "source": null,
+    "tool": null
+  },
+  "artifacts": [],
+  "indicator_data": [],
+  "decision": {
+    "statement": null,
+    "author_quote_refs": []
+  },
+  "strategy_version_known_to_author": null,
+  "notes": ""
+}
